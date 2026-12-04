@@ -39,7 +39,6 @@ can check the result with nothing but Python.
 
 | | |
 |---|---|
-| Mint address | `ERkmk5rs8KKD9u2fxoDZUmwwuVc7rT3sSeowGTrQuBit` |
 | Counter | `78704486` |
 | IBM job | `db3vkeclf4us73c206fg` on `ibm_marrakesh` |
 | Measurement bits | [`proof/quantum_results.json`](proof/quantum_results.json), SHA-256 `70f278b95b555fc6b6ea2637169228b81c47fa861afa5c4f3f0938658f802668` |
