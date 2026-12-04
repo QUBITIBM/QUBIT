@@ -43,7 +43,7 @@ can check the result with nothing but Python.
 | IBM job | `db3vkeclf4us73c206fg` on `ibm_marrakesh` |
 | Measurement bits | [`proof/quantum_results.json`](proof/quantum_results.json), SHA-256 `70f278b95b555fc6b6ea2637169228b81c47fa861afa5c4f3f0938658f802668` |
 | Circuit as run | [`proof/circuit.qasm`](proof/circuit.qasm) |
-| Launch transaction | [`2FDFF7GD…NyV2A`](https://solscan.io/tx/2FDFF7GDTWxLSmukVBwDM4pLPVt8XKxYDk4eub3xPxjqSHqvqMMeuXp3e4cRYDr3siCULWN8uNaPf7HSVVXNyV2A) |
+| Launch transaction | [`2FDFF7GD…NyV2A`]|
 
 Timeline, 2026-10-08 UTC:
 
