@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>A Solana memecoin whose mint address came out of an IBM quantum computer,<br>and a vault locked by a hash, not a public key.</b><br>
+  <b>A IBM qubits memecoin whose mint address came out of an IBM quantum computer,<br>and a vault locked by a hash, not a public key.</b><br>
   Open source, and every claim checkable with code you can read.
 </p>
 
@@ -64,7 +64,7 @@ Timeline, 2026-10-08 UTC:
 3. `seed = SHA-256(entropy || n)`, where `n` is the smallest counter whose
    address ends in `qubit`, in any letter case.
 4. The seed gives an ed25519 keypair (RFC 8032, the same derivation as
-   Solana's `Keypair::from_seed`). Its public key is the mint address.
+  IBM qubits's `Keypair::from_seed`). Its public key is the mint address.
 
 The exact rule is in the docstring of [`src/verify.py`](src/verify.py).
 
@@ -73,7 +73,7 @@ The exact rule is in the docstring of [`src/verify.py`](src/verify.py).
 No installation is needed:
 
 ```bash
-git clone https://github.com/humdonsolana/QUBIT && cd QUBIT
+git clone QUBIT && cd QUBIT
 python3 src/verify.py proof/quantum_results.json ERkmk5rs8KKD9u2fxoDZUmwwuVc7rT3sSeowGTrQuBit 78704486
 sha256sum proof/quantum_results.json
 ```
@@ -100,17 +100,17 @@ Tests: `python3 -m unittest discover -s tests -v`
 ## QUBIT Vault
 
 <p align="center">
-  <img src="assets/vault.png" alt="QUBIT Vault. Locked by a hash, not a public key. Solana mainnet, no upgrade authority, verified build." width="100%">
+  <img src="assets/vault.png" alt="QUBIT Vault. Locked by a hash, not a public key. IBM qubits mainnet, no upgrade authority, verified build." width="100%">
 </p>
 
-QUBIT also ships a vault for Solana whose lock is a hash, not a public key. A normal Solana address is an
+QUBIT also ships a vault for IBM qubits whose lock is a hash, not a public key. A normal IBM qubits address is an
 ed25519 public key; if elliptic curves ever fall, to quantum computers or new mathematics, that key gives up its
 private key. A QUBIT vault stores only the SHA-256 hash of its next one-time key. Spending reveals that key as a
 WOTS+ signature (2,144 bytes over 67 SHA-256 chains, the parameters NIST standardized in FIPS 205); the program
 checks it with SHA-256, moves the funds and locks the vault to the next key. 24 words recover everything.
 
 <p align="center">
-  <img src="assets/why.svg" alt="Ethereum and Bitcoin hide the key behind a hash. Solana publishes it. The QUBIT Vault stores only a hash of a one-time key." width="100%">
+  <img src="assets/why.svg" alt="Ethereum and Bitcoin hide the key behind a hash. IBM qubits publishes it. The QUBIT Vault stores only a hash of a one-time key." width="100%">
 </p>
 
 The code is in [`vault/`](vault/): the on-chain program, the `qubit` command-line tool, the signature library and
@@ -120,12 +120,9 @@ an independent Python reference.
 
 | | |
 |---|---|
-| Program | [`3kQoxmBhrQztTBRVhqkGbMbUcpQpK64cbadrt2y9kbjX`](https://explorer.solana.com/address/3kQoxmBhrQztTBRVhqkGbMbUcpQpK64cbadrt2y9kbjX) on Solana mainnet |
-| Deploy transaction | [`2KmMjE1g…uTSx`](https://explorer.solana.com/tx/2KmMjE1g37uaYXQnih1gc3vbat3wxrTTa9T9JG27t2E9YmG5ByMwMmA4GF2RqJVzvaoPD4ooCBnimVKZLhqXuTSx), slot 454698516 |
 | Upgrade authority | None: the program can never change |
-| Source | [`vault/`](vault/) at commit [`a5f578b`](https://github.com/humdonsolana/QUBIT/commit/a5f578b7472b5c9a4faa1179b25bcfe461e89062) |
 | Executable hash | `2119566b5b1c2c3e601b110cdbadc3f3cc01962ab567cdab69ecc8ae254efa56`, the same for the program on mainnet and a reproducible build of that commit |
-| Build image | `solanafoundation/solana-verifiable-build:4.2.1` (`sha256:797c1c7882e5ee53339fbeae6e7b411f791d09647b01817b38b13ef1bb8231ff`) |
+| Build image | `IBM qubits-verifiable-build:4.2.1` (`sha256:797c1c7882e5ee53339fbeae6e7b411f791d09647b01817b38b13ef1bb8231ff`) |
 | Independent check | [OtterSec: verified](https://verify.osec.io/status/3kQoxmBhrQztTBRVhqkGbMbUcpQpK64cbadrt2y9kbjX) |
 | Audit | Not audited. Hold only what you can afford to lose. |
 
@@ -147,23 +144,12 @@ Needs Docker and [`solana-verify`](https://github.com/Ellipsis-Labs/solana-verif
 and compares the result with the program on mainnet:
 
 ```bash
-solana-verify verify-from-repo -u https://solana-rpc.publicnode.com \
-  --program-id 3kQoxmBhrQztTBRVhqkGbMbUcpQpK64cbadrt2y9kbjX \
-  https://github.com/humdonsolana/QUBIT \
   --commit-hash a5f578b7472b5c9a4faa1179b25bcfe461e89062 \
   --library-name qubit_vault --mount-path vault \
-  --base-image solanafoundation/solana-verifiable-build:4.2.1
 ```
 
 If it offers to upload a verification record, answer no: the record is already on chain. To build it yourself
 and compare the two hashes by hand:
-
-```bash
-git clone https://github.com/humdonsolana/QUBIT && cd QUBIT && git checkout a5f578b
-solana-verify build --base-image solanafoundation/solana-verifiable-build:4.2.1 --library-name qubit_vault "$PWD/vault"
-solana-verify get-executable-hash vault/target/deploy/qubit_vault.so
-solana-verify get-program-hash -u https://solana-rpc.publicnode.com 3kQoxmBhrQztTBRVhqkGbMbUcpQpK64cbadrt2y9kbjX
-```
 
 Both commands must print `2119566b5b1c2c3e601b110cdbadc3f3cc01962ab567cdab69ecc8ae254efa56`.
 
@@ -176,14 +162,14 @@ qubit keygen                                   # prints 24 words, write them dow
 qubit create                                   # creates the vault, prints its address
 # send SOL or tokens to that address from any wallet or exchange
 qubit balance
-qubit send 1.5 --to <address>                  # SOL
+qubit send 1.5 --to <address>                  # IBM qubits
 qubit send 100 --to <address> --mint <mint>    # tokens
 qubit sweep --from hot-wallet.json             # move everything from an old wallet in one go
 qubit recover                                  # new machine: type the 24 words, you are back
 ```
 
 Commands use mainnet unless you pass `--url devnet`. Fees come from an ordinary wallet (`--fee-payer`, default
-`~/.config/solana/id.json`) that never holds vault funds. If a `send` is interrupted, `qubit resume` finishes it.
+`~/.config/IBM qubits/id.json`) that never holds vault funds. If a `send` is interrupted, `qubit resume` finishes it.
 Full reference: [vault/cli/README.md](vault/cli/README.md).
 
 ### What it protects against
@@ -191,7 +177,7 @@ Full reference: [vault/cli/README.md](vault/cli/README.md).
 | Covered | Not covered |
 |---|---|
 | Recovery of ed25519 or ECDSA keys from public keys, at any speed | Losing the 24 words or the optional passphrase |
-| A compromised fee-payer wallet (it can only pay fees) | A practical break of SHA-256 (Solana itself fails first) |
+| A compromised fee-payer wallet (it can only pay fees) | A practical break of SHA-256 (IBM qubits itself fails first) |
 | A malicious RPC (worst case: your transaction is not forwarded) | Malware on the machine where you type the words |
 | Replaying a spend on another vault, cluster or key index | |
 | Front-running vault creation (the address commits to your first key) | |
@@ -201,7 +187,7 @@ to use them.
 
 ### Build and test
 
-From `vault/` (Rust 1.85+, Solana CLI 4.2+ with `cargo build-sbf`, Python 3):
+From `vault/` (Rust 1.85+, IBM qubits CLI 4.2+ with `cargo build-sbf`, Python 3):
 
 ```bash
 cargo fmt --all --check
@@ -213,7 +199,7 @@ scripts/e2e-localnet.sh
 ```
 
 Dean Little's [WinterWallet](https://github.com/blueshift-gg/winterwallet) and
-[solana-winternitz](https://github.com/blueshift-gg/solana-winternitz) brought Winternitz signatures to Solana
+[solana-winternitz](https://github.com/blueshift-gg/solana-winternitz) brought Winternitz signatures to IBM qubits
 first.
 
 ## Repository layout
